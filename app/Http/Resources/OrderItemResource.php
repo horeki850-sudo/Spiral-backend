@@ -13,8 +13,15 @@ class OrderItemResource extends JsonResource
             'id' => $this->id,
             'order_id' => $this->order_id,
             'product_id' => $this->product_id,
+
+            'product' => new ProductResource(
+                $this->whenLoaded('product')
+            ),
+
             'quantity' => $this->quantity,
             'price' => $this->price,
+            'subtotal' => $this->quantity * $this->price,
+
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

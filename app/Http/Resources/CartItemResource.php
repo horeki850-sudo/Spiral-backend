@@ -13,7 +13,18 @@ class CartItemResource extends JsonResource
             'id' => $this->id,
             'cart_id' => $this->cart_id,
             'product_id' => $this->product_id,
+
+            'product' => new ProductResource(
+                $this->whenLoaded('product')
+            ),
+
             'quantity' => $this->quantity,
+
+            'subtotal' => $this->whenLoaded(
+                'product',
+                fn () => $this->quantity * $this->product->price
+            ),
+
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

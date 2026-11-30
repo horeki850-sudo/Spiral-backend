@@ -12,6 +12,11 @@ class CartResource extends JsonResource
         return [
             'id' => $this->id,
             'user_id' => $this->user_id,
+
+            'cart_items' => CartItemResource::collection(
+                $this->whenLoaded('cartItems')
+            ),
+
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

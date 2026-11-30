@@ -40,12 +40,21 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
 });
-Route::apiResource('carts', CartController::class);
-Route::apiResource('cart-items', CartItemController::class);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('carts', CartController::class);
+    Route::apiResource('cart-items', CartItemController::class);
+});
 Route::apiResource('reviews', ReviewController::class);
 Route::apiResource('wishlists', WishlistController::class);
-Route::apiResource('orders', OrderController::class);
-Route::apiResource('order-items', OrderItemController::class);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/orders/buy-now', [OrderController::class, 'buyNow']);
+
+    Route::apiResource('orders', OrderController::class);
+});
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/order-items', [OrderItemController::class, 'index']);
+    Route::get('/order-items/{orderItem}', [OrderItemController::class, 'show']);
+});
 Route::apiResource('users', UserController::class)
     ->except(['update', 'destroy']);
 Route::match(['put', 'patch'], '/users/{user}', [
